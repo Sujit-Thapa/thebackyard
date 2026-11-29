@@ -1,8 +1,11 @@
 import { GiChiliPepper } from "react-icons/gi";
+import Events from "../components/events";
 import ExperienceCube from "../components/experience-cube";
+import Faq from "../components/faq";
 import Footer from "../components/footer";
 import Hero3D from "../components/hero-3d";
 import Menu3D from "../components/menu-3d";
+import MobileBookBar from "../components/mobile-book-bar";
 import Navbar from "../components/navbar";
 import Reservation from "../components/reservation";
 import ScrollEffects from "../components/scroll-effects";
@@ -56,11 +59,14 @@ export default function Page() {
         <Menu3D />
         <ExperienceCube />
         <Specials />
+        <Events />
         <Testimonials />
         <Reservation />
+        <Faq />
       </main>
       <Footer />
       <ScrollEffects />
+      <MobileBookBar />
     </>
   );
 }

@@ -23,8 +23,10 @@ export default function Footer() {
             <a href="#menu">Menu</a>
             <a href="#experience">Experience</a>
             <a href="#specials">Specials</a>
+            <a href="#events">Events</a>
             <a href="#reviews">Reviews</a>
             <a href="#reserve">Reserve</a>
+            <a href="#faq">FAQ</a>
           </nav>
           <div className="socials">
             {socials.map(({ Icon, label, href }) => (

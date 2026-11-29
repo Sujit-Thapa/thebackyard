@@ -185,6 +185,13 @@ a {
   color: var(--muted);
 }
 
+@media (max-width: 1140px) {
+  .nav-links {
+    gap: 20px;
+    font-size: 0.86rem;
+  }
+}
+
 .nav-links a {
   position: relative;
   transition: color 0.2s ease;
@@ -1202,7 +1209,8 @@ a {
 
 .footer-links {
   display: flex;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 14px 26px;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -1671,6 +1679,289 @@ a {
 [data-reveal="stagger"] > :nth-child(4) { animation-delay: 270ms; }
 [data-reveal="stagger"] > :nth-child(5) { animation-delay: 360ms; }
 [data-reveal="stagger"] > :nth-child(6) { animation-delay: 450ms; }
+
+/* ---------- Events (3D tickets) ---------- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: 24px;
+  perspective: 1400px;
+}
+
+.ticket {
+  --notch: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  min-height: 190px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+  /* Punched notches where the stub tears off */
+  -webkit-mask:
+    radial-gradient(circle at 110px 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 110px 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 110px 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 110px 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+}
+
+.ticket:hover,
+.ticket:focus-within {
+  transform: rotateX(8deg) rotateY(-10deg) translateZ(20px);
+  border-color: rgba(232, 162, 74, 0.35);
+}
+
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-right: 2px dashed rgba(255, 236, 214, 0.14);
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+  color: var(--c);
+  font-size: 2.6rem;
+  transform: translateZ(30px);
+}
+
+.ticket-day {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.ticket-body {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.ticket-body p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.ticket-meta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.ticket-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.ticket-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ticket-meta a svg {
+  transition: transform 0.2s ease;
+}
+
+.ticket-meta a:hover svg {
+  transform: translateX(4px);
+}
+
+.ticket-meta a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 520px) {
+  .ticket {
+    grid-template-columns: 84px 1fr;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .ticket-stub {
+    font-size: 2rem;
+  }
+
+  .ticket-day {
+    font-size: 1.1rem;
+  }
+
+  .ticket-body {
+    padding: 20px;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  background: var(--bg-2);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.faq-grid .section-head {
+  position: sticky;
+  top: 110px;
+  margin-bottom: 0;
+}
+
+.faq .section-sub a {
+  color: var(--accent);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(232, 162, 74, 0.35);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary svg {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 18px;
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 22px 20px;
+  color: var(--muted);
+  animation: faq-open 0.4s ease;
+  transform-origin: top;
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-25deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .faq-grid .section-head {
+    position: static;
+  }
+}
+
+/* ---------- Mobile booking bar ---------- */
+.book-bar {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .book-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    background: rgba(23, 18, 14, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
+    transform: translateY(140%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .book-bar.is-shown {
+    transform: none;
+  }
+
+  .book-bar .btn {
+    flex: 1;
+    padding: 12px 20px;
+  }
+
+  .book-bar-call {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    flex: none;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  /* Keep the back-to-top button clear of the bar */
+  .has-book-bar .to-top {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .has-book-bar .footer {
+    padding-bottom: 110px;
+  }
+}
 
 /* ---------- Legacy Hero component ---------- */
 @keyframes fade-in-up {
