@@ -14,12 +14,14 @@ export default function OpenStatus() {
     return () => clearInterval(timer);
   }, []);
 
-  if (!status) return null;
-
   return (
-    <span className={`open-status ${status.open ? "is-open" : "is-closed"}`} role="status">
-      <i aria-hidden="true" />
-      {status.label}
-    </span>
+    <p className={`open-status ${status?.open ? "is-open" : ""}`} role="status">
+      {status && (
+        <>
+          <i aria-hidden="true" />
+          {status.label}
+        </>
+      )}
+    </p>
   );
 }

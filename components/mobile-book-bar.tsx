@@ -1,28 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiCalendar, FiPhone } from "react-icons/fi";
+import { FiPhone } from "react-icons/fi";
 
 /** Sticky booking bar on small screens: shown after the hero, hidden while the booking form is on screen. */
 export default function MobileBookBar() {
   const [pastHero, setPastHero] = useState(false);
-  const [atReserve, setAtReserve] = useState(false);
+  const [atBooking, setAtBooking] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
-    const reserve = document.getElementById("reserve");
+    const hero = document.querySelector(".hero");
+    const booking = document.getElementById("visit");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.target === hero) setPastHero(!entry.isIntersecting);
-        if (entry.target === reserve) setAtReserve(entry.isIntersecting);
+        if (entry.target === booking) setAtBooking(entry.isIntersecting);
       });
     });
     if (hero) observer.observe(hero);
-    if (reserve) observer.observe(reserve);
+    if (booking) observer.observe(booking);
     return () => observer.disconnect();
   }, []);
 
-  const shown = pastHero && !atReserve;
+  const shown = pastHero && !atBooking;
 
   useEffect(() => {
     document.documentElement.classList.toggle("has-book-bar", shown);
@@ -30,11 +30,11 @@ export default function MobileBookBar() {
 
   return (
     <div className={`book-bar ${shown ? "is-shown" : ""}`} aria-hidden={!shown}>
-      <a href="tel:+15551234567" className="book-bar-call" aria-label="Call the restaurant" tabIndex={shown ? 0 : -1}>
+      <a href="tel:+15551234567" className="button book-bar-call" aria-label="Call us" tabIndex={shown ? 0 : -1}>
         <FiPhone />
       </a>
-      <a href="#reserve" className="btn btn-primary" tabIndex={shown ? 0 : -1}>
-        <FiCalendar aria-hidden="true" /> Book a table
+      <a href="#visit" className="button" tabIndex={shown ? 0 : -1}>
+        Book a table
       </a>
     </div>
   );

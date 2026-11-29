@@ -16,9 +16,10 @@ export const openingHours: Record<Day, { open: number; close: number } | null> =
 
 const dayOrder: Day[] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-const fmt = (h: number) => {
+export const fmt = (h: number) => {
   const hour = h % 24;
   const suffix = hour >= 12 ? "pm" : "am";
+  if (h === 24) return "midnight";
   const display = hour % 12 === 0 ? 12 : hour % 12;
   return `${display}${suffix}`;
 };
@@ -40,7 +41,7 @@ export function getOpenStatus(now = new Date()) {
 
   const today = openingHours[dayOrder[todayIndex]];
   if (today && time >= today.open && time < today.close) {
-    return { open: true, label: `Open now · until ${fmt(today.close)}` };
+    return { open: true, label: `Open now until ${fmt(today.close)}` };
   }
 
   // Find the next opening time (later today or a following day).
@@ -49,7 +50,7 @@ export function getOpenStatus(now = new Date()) {
     const hours = openingHours[day];
     if (!hours || (offset === 0 && time >= hours.open)) continue;
     const when = offset === 0 ? "today" : offset === 1 ? "tomorrow" : new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(dayDate(offset, now));
-    return { open: false, label: `Closed · opens ${when} at ${fmt(hours.open)}` };
+    return { open: false, label: `Closed now. Opens ${when} at ${fmt(hours.open)}` };
   }
   return { open: false, label: "Closed" };
 }
@@ -84,4 +85,31 @@ export function openingHoursSpecification() {
       },
     ];
   });
+}
+
+const longNames: Record<Day, string> = {
+  Mo: "Monday",
+  Tu: "Tuesday",
+  We: "Wednesday",
+  Th: "Thursday",
+  Fr: "Friday",
+  Sa: "Saturday",
+  Su: "Sunday",
+};
+
+/** Consecutive days with the same hours, grouped for display: [["Tuesday to Thursday", "5pm to 10pm"], ...] */
+export function hoursRows(): [string, string][] {
+  const days = Object.keys(openingHours) as Day[];
+  const rows: { from: Day; to: Day; text: string }[] = [];
+  for (const day of days) {
+    const h = openingHours[day];
+    const text = h ? `${fmt(h.open)} to ${fmt(h.close)}` : "Closed";
+    const last = rows[rows.length - 1];
+    if (last && last.text === text) last.to = day;
+    else rows.push({ from: day, to: day, text });
+  }
+  return rows.map(({ from, to, text }) => [
+    from === to ? longNames[from] : `${longNames[from]} to ${longNames[to]}`,
+    text,
+  ]);
 }

@@ -1,25 +1,20 @@
-import { GiChiliPepper } from "react-icons/gi";
+import Chalkboard from "../components/chalkboard";
 import Events from "../components/events";
-import ExperienceCube from "../components/experience-cube";
 import Faq from "../components/faq";
 import Footer from "../components/footer";
-import Hero3D from "../components/hero-3d";
-import Menu3D from "../components/menu-3d";
+import Guests from "../components/guests";
+import Hero from "../components/hero";
 import MobileBookBar from "../components/mobile-book-bar";
 import Navbar from "../components/navbar";
+import PaperMenu from "../components/paper-menu";
 import Reservation from "../components/reservation";
-import ScrollEffects from "../components/scroll-effects";
-import Specials from "../components/specials";
-import Testimonials from "../components/testimonials";
 import { openingHoursSpecification } from "../lib/hours";
-
-const marquee = ["Wood-fired", "Handmade pasta", "Craft cocktails", "Garden seating", "Live music", "Local farms"];
 
 const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  name: "The Backyard Kitchen & Bar",
-  description: "Wood-fired neighborhood restaurant serving seasonal plates, handmade pasta and craft cocktails.",
+  name: "The Backyard",
+  description: "Wood-fired food, cold drinks and a garden out back.",
   servesCuisine: ["American", "Italian", "Grill"],
   priceRange: "$$",
   telephone: "+1-555-123-4567",
@@ -29,7 +24,6 @@ const restaurantJsonLd = {
     streetAddress: "123 Backyard Lane",
     addressLocality: "Downtown District",
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "1200" },
   openingHoursSpecification: openingHoursSpecification(),
 };
 
@@ -42,30 +36,15 @@ export default function Page() {
       />
       <Navbar />
       <main>
-        <Hero3D />
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <span key={copy}>
-                {marquee.map((word) => (
-                  <span key={word}>
-                    {word} <GiChiliPepper />
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-        <Menu3D />
-        <ExperienceCube />
-        <Specials />
+        <Hero />
+        <PaperMenu />
+        <Chalkboard />
         <Events />
-        <Testimonials />
+        <Guests />
         <Reservation />
         <Faq />
       </main>
       <Footer />
-      <ScrollEffects />
       <MobileBookBar />
     </>
   );

@@ -1,32 +1,26 @@
-import { FiChevronDown } from "react-icons/fi";
+import { FiPlus } from "react-icons/fi";
 
 const faqs = [
-  { q: "Do you take walk-ins?", a: "Always. We keep the bar and part of the garden for walk-ins, though Friday and Saturday evenings fill up fast, so booking is safest." },
-  { q: "Is the garden open when it's cold or raining?", a: "Yes. The backyard has a retractable canopy and patio heaters, and we light the fire pits from October through March." },
-  { q: "Can you handle dietary requirements?", a: "Most of the menu can be made gluten-free or vegetarian, and we have vegan options every night. Let us know about allergies when you book." },
-  { q: "Are kids and dogs welcome?", a: "Kids are welcome until 9pm and we have a small kids' menu. Well-behaved dogs are welcome in the garden." },
-  { q: "Do you host private events?", a: "We host birthdays, rehearsal dinners and team nights for up to 60 guests, with set menus from $45 per person. Email us to plan yours." },
-  { q: "Is there parking?", a: "There's free street parking after 6pm and a public garage two blocks away. We also have plenty of bike racks out front." },
+  { q: "Do you take walk-ins?", a: "Yes. We keep the bar and part of the garden for walk-ins. Friday and Saturday evenings fill up, so book if you can." },
+  { q: "What if it rains or gets cold?", a: "The garden has a canopy and heaters, and we light the fire pits from October to March. We only move inside in a real storm." },
+  { q: "Can you cook for allergies and diets?", a: "Most dishes can be made gluten-free or vegetarian, and there are vegan options every night. Tell us about allergies when you book." },
+  { q: "Can I bring kids or my dog?", a: "Kids are welcome until 9pm and there's a small kids' menu. Dogs are welcome in the garden." },
+  { q: "Do you do private parties?", a: "We take groups of up to 60 for birthdays, rehearsal dinners and team nights. Set menus start at $45 a person. Email us with your date." },
 ];
 
 export default function Faq() {
   return (
-    <section id="faq" className="section faq">
-      <div className="container faq-grid">
-        <div className="section-head" data-reveal>
-          <span className="eyebrow">Good to know</span>
-          <h2 className="section-title">Questions, answered.</h2>
-          <p className="section-sub">
-            Anything else? Call us on <a href="tel:+15551234567">(555) 123-4567</a>.
-          </p>
-        </div>
-
-        <div className="faq-list" data-reveal="stagger">
+    <section className="block" aria-labelledby="faq-title">
+      <div className="wrap">
+        <h2 id="faq-title" className="block-title">
+          Before you come
+        </h2>
+        <div className="faq-list">
           {faqs.map(({ q, a }) => (
             <details key={q} className="faq-item">
               <summary>
                 {q}
-                <FiChevronDown aria-hidden="true" />
+                <FiPlus aria-hidden="true" />
               </summary>
               <p>{a}</p>
             </details>
