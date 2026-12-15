@@ -24,6 +24,7 @@ const Button: React.FC<ButtonProps> = ({
     secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200 disabled:opacity-60",
     outline: "border border-gray-300 text-gray-900 hover:bg-gray-50 disabled:opacity-60",
   };
+  
   return (
     <button
       type={type}
