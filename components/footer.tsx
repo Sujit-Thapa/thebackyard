@@ -16,6 +16,7 @@ const pages = [
   { name: "Events", href: "/events" },
   { name: "Book a table", href: "/book" },
   { name: "Find us", href: "/visit" },
+  { name: "Private dining", href: "/private-dining" },
 ];
 
 export default function Footer() {
