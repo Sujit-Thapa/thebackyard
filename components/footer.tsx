@@ -11,8 +11,9 @@ const socials = [
 const pages = [
   { name: "Home", href: "/"},
   { name: "Menu", href: "/menu"},
-  { name: "Drinks", href: "/drinks" },
+  { name: "Drinks", href: "/drinks"},
   { name: "Brunch", href: "/brunch" },
+  { name: "Events", href: "/events" },
 ];
 
 export default function Footer() {

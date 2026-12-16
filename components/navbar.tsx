@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const links = [
   { name: "Menu", href: "/menu" },
-  { name: "Every week", href: "/#week" },
+  { name: "Every week", href: "/events" },
   { name: "Find us", href: "/#visit" },
 ];
 
