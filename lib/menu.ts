@@ -96,3 +96,29 @@ export const drinks: Course[] = [
     ],
   },
 ];
+
+export const brunch: Course[] = [
+  {
+    title: "From the skillet",
+    dishes: [
+      { name: "Buttermilk pancakes", price: "14", desc: "Maple butter, berries from the market", tag: "veg" },
+      { name: "Smoky eggs", price: "15", desc: "Two eggs baked in charred tomato, grilled bread", tag: "veg" },
+      { name: "Breakfast burger", price: "18", desc: "Smashed patty, fried egg, bacon, hash brown" },
+    ],
+  },
+  {
+    title: "Lighter",
+    dishes: [
+      { name: "Yogurt and granola", price: "9", desc: "Honey, toasted oats, seasonal fruit", tag: "veg" },
+      { name: "Avocado toast", price: "12", desc: "Chili, lime, seeds on sourdough", tag: "vegan" },
+    ],
+  },
+  {
+    title: "To drink",
+    dishes: [
+      { name: "Coffee, refilled until 3pm", price: "4" },
+      { name: "Fresh orange juice", price: "6" },
+      { name: "Garden bloody mary", price: "13" },
+    ],
+  },
+];
