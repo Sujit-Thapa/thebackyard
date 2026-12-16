@@ -12,8 +12,9 @@ const pages = [
   { name: "Home", href: "/"},
   { name: "Menu", href: "/menu"},
   { name: "Drinks", href: "/drinks"},
-  { name: "Brunch", href: "/brunch" },
+  { name: "Brunch", href: "/brunch"},
   { name: "Events", href: "/events" },
+  { name: "Book a table", href: "/book" },
 ];
 
 export default function Footer() {

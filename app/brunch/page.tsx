@@ -26,7 +26,7 @@ export default function BrunchPage() {
         <div className="prose">
           <h2>Good to know</h2>
           <p>
-            Brunch is walk-in for groups of up to four. For bigger tables, <Link href="/#visit">book
+            Brunch is walk-in for groups of up to four. For bigger tables, <Link href="/book">book
             ahead</Link> so we can push the picnic tables together.
           </p>
           <p>The kitchen takes its last brunch order at 2:30pm. The dinner menu starts at 3pm.</p>

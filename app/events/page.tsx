@@ -43,7 +43,7 @@ export default function EventsPage() {
       <section className="page-section wrap prose">
         <h2>Saving a seat</h2>
         <p>
-          <Link href="/#visit">Book a table</Link> and add the event in the notes, or call us on{" "}
+          <Link href="/book">Book a table</Link> and add the event in the notes, or call us on{" "}
           <a href="tel:+15551234567">(555) 123-4567</a>. Live music and brunch are first come,
           first served.
         </p>

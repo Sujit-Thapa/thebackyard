@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FiPhone } from "react-icons/fi";
 
@@ -33,9 +34,9 @@ export default function MobileBookBar() {
       <a href="tel:+15551234567" className="button book-bar-call" aria-label="Call us" tabIndex={shown ? 0 : -1}>
         <FiPhone />
       </a>
-      <a href="#visit" className="button" tabIndex={shown ? 0 : -1}>
+      <Link href="/book" className="button" tabIndex={shown ? 0 : -1}>
         Book a table
-      </a>
+      </Link>
     </div>
   );
 }

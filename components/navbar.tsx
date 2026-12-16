@@ -19,7 +19,7 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link href="/#visit" className="button">
+          <Link href="/book" className="button">
             Book a table
           </Link>
         </nav>

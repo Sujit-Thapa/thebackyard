@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import OpenStatus from "./open-status";
 
@@ -63,9 +64,9 @@ export default function Hero() {
           <div className="hero-aside">
             <OpenStatus />
             <div className="hero-actions">
-              <a href="#visit" className="button">
+              <Link href="/book" className="button">
                 Book a table
-              </a>
+              </Link>
               <a href="#menu" className="button button-plain">
                 See the menu
               </a>
