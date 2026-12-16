@@ -8,7 +8,10 @@ const socials = [
 ];
 
 // Every page on the site, so visitors can reach any of them from anywhere.
-const pages = [{ name: "Home", href: "/" }];
+const pages = [
+  { name: "Home", href: "/" },
+  { name: "Menu", href: "/menu" },
+];
 
 export default function Footer() {
   return (

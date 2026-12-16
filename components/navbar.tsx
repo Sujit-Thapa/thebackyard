@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const links = [
-  { name: "Menu", href: "/#menu" },
+  { name: "Menu", href: "/menu" },
   { name: "Every week", href: "/#week" },
   { name: "Find us", href: "/#visit" },
 ];
