@@ -43,7 +43,7 @@ export default function MenuPage() {
             night. Tell your server about allergies before you order, or add a note when you book.
           </p>
           <p>
-            Looking for something to drink? See the <Link href="/#menu">drinks list</Link>.
+            Looking for something to drink? See the <Link href="/drinks">drinks list</Link>.
           </p>
         </div>
       </section>

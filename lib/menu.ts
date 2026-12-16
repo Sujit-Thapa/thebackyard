@@ -58,3 +58,41 @@ export const sides: Course = {
     { name: "Fries, garlic mayo", price: "7", tag: "veg" },
   ],
 };
+
+export const drinks: Course[] = [
+  {
+    title: "Cocktails",
+    dishes: [
+      { name: "Smoked old fashioned", price: "16", desc: "Bourbon, demerara, cherrywood smoke" },
+      { name: "Garden spritz", price: "13", desc: "Aperitivo, cucumber, basil, soda" },
+      { name: "Fire-roasted margarita", price: "14", desc: "Tequila, grilled lime, chili salt" },
+      { name: "Backyard negroni", price: "14", desc: "Gin, vermouth, bitter orange" },
+    ],
+  },
+  {
+    title: "Beer and cider",
+    dishes: [
+      { name: "House lager, draft", price: "8" },
+      { name: "Pale ale, draft", price: "8" },
+      { name: "Dry apple cider", price: "9" },
+    ],
+  },
+  {
+    title: "Wine by the glass",
+    dishes: [
+      { name: "House red", price: "11", desc: "Grenache, light and juicy" },
+      { name: "House white", price: "11", desc: "Sauvignon blanc, crisp" },
+      { name: "Skin-contact orange", price: "13", desc: "Ask about this week's bottle" },
+      { name: "Sparkling", price: "12" },
+    ],
+  },
+  {
+    title: "No alcohol",
+    dishes: [
+      { name: "Homemade lemonade", price: "6" },
+      { name: "Cucumber and basil soda", price: "6" },
+      { name: "Iced tea with peach", price: "5" },
+      { name: "Espresso or filter coffee", price: "4" },
+    ],
+  },
+];
