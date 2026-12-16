@@ -1,11 +1,9 @@
 import Chalkboard from "../components/chalkboard";
 import Events from "../components/events";
 import Faq from "../components/faq";
-import Footer from "../components/footer";
 import Guests from "../components/guests";
 import Hero from "../components/hero";
 import MobileBookBar from "../components/mobile-book-bar";
-import Navbar from "../components/navbar";
 import PaperMenu from "../components/paper-menu";
 import Reservation from "../components/reservation";
 import { openingHoursSpecification } from "../lib/hours";
@@ -34,7 +32,6 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
       />
-      <Navbar />
       <main>
         <Hero />
         <PaperMenu />
@@ -44,7 +41,6 @@ export default function Page() {
         <Reservation />
         <Faq />
       </main>
-      <Footer />
       <MobileBookBar />
     </>
   );

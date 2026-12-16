@@ -172,11 +172,6 @@ h3 {
   letter-spacing: 0.02em;
 }
 
-.header-address {
-  font-size: 1rem;
-  color: var(--ink-soft);
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -375,12 +370,8 @@ h3 {
     --wire-h: 56px;
   }
 
-  .header-address {
-    display: none;
-  }
-
-  .site-header .wrap {
-    justify-content: flex-end;
+  .site-nav {
+    gap: 16px;
   }
 }
 
@@ -857,6 +848,18 @@ h3 {
   color: rgba(246, 240, 227, 0.75);
 }
 
+.footer-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  max-width: 460px;
+}
+
+.footer-pages a {
+  color: var(--paper);
+  text-underline-offset: 4px;
+}
+
 .socials {
   display: flex;
   gap: 18px;
@@ -869,6 +872,73 @@ h3 {
 
 .socials a:hover {
   color: var(--mustard);
+}
+
+/* ---------- Inner pages ---------- */
+.page-head {
+  padding-top: clamp(32px, 6vw, 72px);
+  padding-bottom: clamp(24px, 4vw, 40px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-head h1 {
+  font-size: clamp(3.2rem, 10vw, 7rem);
+  color: var(--tomato);
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+.page-intro {
+  margin-top: 18px;
+  max-width: 58ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.page-section {
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.page-section + .page-section {
+  border-top: 1px solid rgba(30, 49, 37, 0.3);
+}
+
+.page-section h2 {
+  font-size: var(--step-4);
+  margin-bottom: 18px;
+}
+
+.prose {
+  max-width: 62ch;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.prose a {
+  text-underline-offset: 4px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A sheet of paper used on inner pages (menus, forms, notices) */
+.paper {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--paper);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(30, 49, 37, 0.15), 0 18px 30px -18px rgba(30, 49, 37, 0.55);
 }
 
 /* ---------- Mobile booking bar ---------- */

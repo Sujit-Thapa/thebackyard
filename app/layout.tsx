@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Big_Shoulders_Display, Newsreader } from "next/font/google";
+import Footer from "../components/footer";
+import Navbar from "../components/navbar";
 import "./globals.css";
 
 const shoulders = Big_Shoulders_Display({
@@ -42,7 +44,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${shoulders.variable} ${newsreader.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 
 const socials = [
@@ -6,16 +7,26 @@ const socials = [
   { Icon: FaTiktok, label: "TikTok", href: "#" },
 ];
 
+// Every page on the site, so visitors can reach any of them from anywhere.
+const pages = [{ name: "Home", href: "/" }];
+
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div>
-          <a href="#" className="logo">
+          <Link href="/" className="logo">
             The Backyard
-          </a>
+          </Link>
           <p className="footer-info">123 Backyard Lane, Downtown District. Closed Mondays.</p>
         </div>
+        <nav className="footer-pages" aria-label="All pages">
+          {pages.map((page) => (
+            <Link key={page.href} href={page.href}>
+              {page.name}
+            </Link>
+          ))}
+        </nav>
         <div className="socials">
           {socials.map(({ Icon, label, href }) => (
             <a key={label} href={href} aria-label={label}>
