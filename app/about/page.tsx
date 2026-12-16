@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHead from "../../components/page-head";
 
 export const metadata: Metadata = {
@@ -43,7 +44,8 @@ export default function AboutPage() {
             first summer. Everyone gets a share of the tips and a proper day off.
           </p>
           <p>
-            If you&apos;d like to work with us, we&apos;re usually looking for a line cook or two.
+            If you&apos;d like to work with us, we&apos;re usually looking for a line cook or two.{" "}
+            See <Link href="/careers">open roles</Link>.
           </p>
         </div>
       </section>

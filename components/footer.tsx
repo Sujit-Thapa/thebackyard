@@ -20,6 +20,7 @@ const pages = [
   { name: "About us", href: "/about" },
   { name: "Questions", href: "/faq" },
   { name: "Gift cards", href: "/gift-cards" },
+  { name: "Work with us", href: "/careers" },
 ];
 
 export default function Footer() {
