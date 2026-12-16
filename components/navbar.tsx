@@ -3,7 +3,7 @@ import Link from "next/link";
 const links = [
   { name: "Menu", href: "/menu" },
   { name: "Every week", href: "/events" },
-  { name: "Find us", href: "/#visit" },
+  { name: "Find us", href: "/visit" },
 ];
 
 export default function Navbar() {

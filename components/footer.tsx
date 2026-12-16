@@ -9,12 +9,13 @@ const socials = [
 
 // Every page on the site, so visitors can reach any of them from anywhere.
 const pages = [
-  { name: "Home", href: "/"},
-  { name: "Menu", href: "/menu"},
-  { name: "Drinks", href: "/drinks"},
-  { name: "Brunch", href: "/brunch"},
+  { name: "Home", href: "/" },
+  { name: "Menu", href: "/menu" },
+  { name: "Drinks", href: "/drinks" },
+  { name: "Brunch", href: "/brunch" },
   { name: "Events", href: "/events" },
   { name: "Book a table", href: "/book" },
+  { name: "Find us", href: "/visit" },
 ];
 
 export default function Footer() {

@@ -24,7 +24,7 @@ export default function BookPage() {
           <h2>Before you book</h2>
           <p>
             We take bookings for up to 8 people here. For 9 or more, see{" "}
-            <Link href="/#visit">find us</Link> for our phone and email and we&apos;ll set up the
+            <Link href="/visit">find us</Link> for our phone and email and we&apos;ll set up the
             long table.
           </p>
           <p>
